@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Form</h2>
+
+<form th:action="@{/save}" method="post" enctype="multipart/form-data" th:object="${attraction}">
+
+    Name: <input th:field="*{name}"/>
+    <span th:errors="*{name}"></span><br>
+
+    Location: <input th:field="*{location}"/>
+    <span th:errors="*{location}"></span><br>
+
+    Description: <input th:field="*{description}"/><br>
+
+    Rating: <input th:field="*{rating}"/>
+    <span th:errors="*{rating}"></span><br>
+
+    Image: <input type="file" name="file"/><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

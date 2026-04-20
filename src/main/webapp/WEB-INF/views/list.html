@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Attraction List</h2>
+
+<form method="get" th:action="@{/home_page}">
+    <input type="text" name="keyword" placeholder="Search...">
+    <button type="submit">Search</button>
+</form>
+
+<a href="/create">Add New</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Rating</th>
+        <th>Image</th>
+        <th>Action</th>
+    </tr>
+
+    <!-- FIX NULL -->
+    <tr th:if="${list == null or #lists.isEmpty(list)}">
+        <td colspan="5">Chưa có địa danh nào</td>
+    </tr>
+
+    <tr th:each="a : ${list}">
+        <td th:text="${a.name}"></td>
+        <td th:text="${a.location}"></td>
+        <td th:text="${a.rating}"></td>
+        <td>
+            <!-- FIX IMAGE -->
+            <img th:if="${a.coverImage != null}"
+                 th:src="@{'/uploads/' + ${a.coverImage}}"
+                 width="100"
+                 onerror="this.style.display='none'"/>
+        </td>
+        <td>
+            <a th:href="@{'/edit/' + ${a.id}}">Edit</a>
+            <a th:href="@{'/delete/' + ${a.id}}"
+               onclick="return confirm('Delete?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
